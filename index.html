@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Underwater Camera Mastery · Z6 III Field Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d0d0d;
+  --paper: #f2ede4;
+  --paper2: #e8e0d0;
+  --accent: #1a5c8a;
+  --accent2: #c4522a;
+  --teal: #2a8a7a;
+  --muted: #7a7060;
+  --border: rgba(13,13,13,0.12);
+  --highlight: #ffd166;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Serif', serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* NAV TABS */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--ink);
+  display: flex;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav::-webkit-scrollbar { display: none; }
+
+.nav-tab {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  padding: 14px 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.nav-tab:hover { color: rgba(255,255,255,0.8); }
+.nav-tab.active {
+  color: var(--highlight);
+  border-bottom-color: var(--highlight);
+}
+
+/* PANELS */
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* HERO */
+.hero {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 60px 40px 50px;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 40px,
+    rgba(255,255,255,0.015) 40px,
+    rgba(255,255,255,0.015) 41px
+  );
+}
+.hero-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--highlight);
+  text-transform: uppercase;
+  margin-bottom: 20px;
+}
+.hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(40px, 8vw, 80px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+.hero h1 em {
+  font-style: normal;
+  color: var(--highlight);
+}
+.hero-sub {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 20px;
+  color: rgba(242,237,228,0.6);
+  max-width: 500px;
+}
+.hero-rig {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 32px;
+}
+.rig-chip {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  padding: 5px 12px;
+  border: 1px solid rgba(255,255,255,0.2);
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+}
+
+/* CONTAINER */
+.container { max-width: 820px; margin: 0 auto; padding: 0 28px; }
+
+/* SECTION */
+.section { padding: 56px 0; border-bottom: 1px solid var(--border); }
+.section:last-child { border-bottom: none; }
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  color: var(--muted);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.section h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(26px, 5vw, 38px);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-bottom: 24px;
+  letter-spacing: -0.01em;
+}
+.section h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  margin: 28px 0 10px;
+  color: var(--accent);
+}
+p { margin-bottom: 14px; }
+em { color: var(--accent2); font-style: normal; font-weight: normal; font-family: 'Syne', sans-serif; font-size: 0.95em; }
+
+/* EXPOSURE TRIANGLE VISUAL */
+.triangle-wrap {
+  background: var(--ink);
+  padding: 40px 28px;
+  margin: 28px 0;
+  position: relative;
+  overflow: hidden;
+}
+.triangle-wrap::before {
+  content: '▲';
+  position: absolute;
+  font-size: 280px;
+  color: rgba(255,255,255,0.03);
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  line-height: 1;
+}
+.triangle-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 2px;
+  position: relative;
+  z-index: 1;
+}
+.tri-card {
+  background: rgba(255,255,255,0.05);
+  padding: 20px 16px;
+  border-top: 3px solid;
+  text-align: center;
+}
+.tri-card:nth-child(1) { border-color: var(--highlight); }
+.tri-card:nth-child(2) { border-color: #7ec8c8; }
+.tri-card:nth-child(3) { border-color: #e8956d; }
+.tri-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 6px;
+}
+.tri-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.tri-desc {
+  font-size: 12px;
+  color: rgba(255,255,255,0.4);
+  line-height: 1.4;
+}
+
+/* INTERACTIVE SCENARIO PICKER */
+.scenario-section {
+  background: var(--paper2);
+  padding: 40px 28px;
+  margin: 28px 0;
+}
+.scenario-title {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+.scenario-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px;
+  margin-bottom: 28px;
+}
+.scenario-btn {
+  background: var(--paper);
+  border: 1.5px solid var(--border);
+  padding: 12px 10px;
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.15s;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.scenario-btn:hover { border-color: var(--accent); color: var(--accent); }
+.scenario-btn.active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--highlight);
+}
+.scenario-icon { font-size: 22px; display: block; margin-bottom: 6px; }
+
+.settings-output {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 28px 32px;
+  min-height: 200px;
+}
+.out-scenario-name {
+  font-family: 'Syne', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--highlight);
+  margin-bottom: 20px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.out-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+  margin-bottom: 20px;
+}
+@media(max-width:500px){ .out-grid { grid-template-columns: 1fr; } }
+.out-row {
+  background: rgba(255,255,255,0.04);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+.out-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.4);
+  flex-shrink: 0;
+}
+.out-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: #fff;
+  text-align: right;
+}
+.out-tip {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 15px;
+  color: rgba(242,237,228,0.6);
+  line-height: 1.5;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+}
+
+/* SETTINGS BLOCK */
+.settings-block {
+  border: 1px solid var(--border);
+  margin: 20px 0;
+  overflow: hidden;
+}
+.sb-header {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 12px 18px;
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.sb-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--border);
+  align-items: baseline;
+  gap: 12px;
+}
+.sb-row:last-child { border-bottom: none; }
+.sb-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+  flex-shrink: 0;
+}
+.sb-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: right;
+}
+.sb-val.good { color: var(--teal); }
+.sb-val.warn { color: var(--accent2); }
+
+/* CALLOUT */
+.callout {
+  border-left: 3px solid var(--accent);
+  padding: 16px 20px;
+  background: rgba(26,92,138,0.06);
+  margin: 20px 0;
+  font-size: 16px;
+}
+.callout.warn { border-left-color: var(--accent2); background: rgba(196,82,42,0.06); }
+.callout.good { border-left-color: var(--teal); background: rgba(42,138,122,0.06); }
+.callout-lbl {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  color: var(--accent);
+}
+.callout.warn .callout-lbl { color: var(--accent2); }
+.callout.good .callout-lbl { color: var(--teal); }
+
+/* TIP LIST */
+.tip-list { list-style: none; margin: 16px 0; }
+.tip-list li {
+  padding: 10px 0 10px 24px;
+  position: relative;
+  border-bottom: 1px solid var(--border);
+  font-size: 16px;
+}
+.tip-list li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-family: 'DM Mono', monospace;
+}
+
+/* HISTOGRAM VISUAL */
+.histogram {
+  background: #1a1a1a;
+  padding: 20px 20px 10px;
+  margin: 20px 0;
+  border-radius: 2px;
+}
+.hist-bars {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 80px;
+  margin-bottom: 8px;
+}
+.hist-bar {
+  flex: 1;
+  background: linear-gradient(to top, #fff, rgba(255,255,255,0.3));
+  border-radius: 1px 1px 0 0;
+  transition: height 0.5s ease;
+}
+.hist-labels {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 0.1em;
+}
+.hist-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  color: rgba(255,255,255,0.4);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.hist-note {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  color: rgba(255,255,255,0.5);
+}
+
+/* COLOR CORRECTION VISUAL */
+.color-bands {
+  display: flex;
+  height: 48px;
+  margin: 20px 0;
+  overflow: hidden;
+}
+.color-band {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+/* DEPTH DIAGRAM */
+.depth-diagram {
+  background: linear-gradient(to bottom, #87CEEB 0%, #1a6fa8 15%, #0a4f7a 40%, #063a5c 70%, #021f36 100%);
+  padding: 0;
+  margin: 24px 0;
+  position: relative;
+  overflow: hidden;
+  height: 320px;
+}
+.depth-layer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px dashed rgba(255,255,255,0.2);
+}
+.depth-m {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.1em;
+}
+.depth-info {
+  font-family: 'Instrument Serif', serif;
+  font-size: 13px;
+  color: rgba(255,255,255,0.8);
+  text-align: right;
+  max-width: 200px;
+}
+.depth-sun {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 28px;
+}
+
+/* AF DIAGRAM */
+.af-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+.af-card {
+  border: 1.5px solid var(--border);
+  padding: 18px;
+}
+.af-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.af-use {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 10px;
+}
+.af-desc { font-size: 14px; color: var(--muted); line-height: 1.5; }
+
+/* COMPOSITION CARDS */
+.comp-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 20px 0;
+}
+@media(max-width:500px){ .comp-cards, .af-grid { grid-template-columns: 1fr; } }
+.comp-card {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+.comp-visual {
+  height: 80px;
+  margin-bottom: 14px;
+  position: relative;
+}
+.comp-name {
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+.comp-desc { font-size: 13px; color: rgba(242,237,228,0.6); line-height: 1.4; }
+
+/* POST PROCESS */
+.slider-row {
+  margin: 14px 0;
+}
+.slider-label-row {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+.slider-label { color: var(--muted); text-transform: uppercase; }
+.slider-amount { color: var(--accent2); font-weight: 500; }
+.slider-track {
+  height: 6px;
+  background: var(--paper2);
+  position: relative;
+  overflow: hidden;
+}
+.slider-fill {
+  height: 100%;
+  position: absolute;
+  left: 50%;
+  transition: width 0.4s;
+}
+.slider-fill.pos { background: var(--teal); }
+.slider-fill.neg { background: var(--accent2); transform-origin: left; left: auto; right: 50%; }
+
+/* CHECKLIST */
+.checklist { list-style: none; }
+.checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 16px;
+}
+.check-box {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--border);
+  flex-shrink: 0;
+  margin-top: 2px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  transition: all 0.15s;
+}
+.check-box.checked {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--highlight);
+}
+.check-text { flex: 1; }
+.check-sub {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+  margin-top: 2px;
+  letter-spacing: 0.05em;
+}
+
+/* QUOTE */
+.pull-quote {
+  font-size: clamp(20px, 4vw, 28px);
+  font-style: italic;
+  line-height: 1.4;
+  padding: 36px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  margin: 36px 0;
+  color: var(--ink);
+}
+
+/* PROGRESS BAR for difficulty */
+.difficulty {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+.diff-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  width: 80px;
+  flex-shrink: 0;
+  text-transform: uppercase;
+}
+.diff-bar {
+  flex: 1;
+  height: 5px;
+  background: var(--paper2);
+  position: relative;
+}
+.diff-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 100%;
+  background: var(--ink);
+}
+
+@media(max-width:600px){
+  .triangle-grid { grid-template-columns: 1fr; }
+  .hero { padding: 40px 24px 36px; }
+  .section { padding: 40px 0; }
+  .container { padding: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div style="max-width:820px;margin:0 auto;padding:0 28px">
+    <div class="hero-label">// Interactive Field Guide · Underwater Photography</div>
+    <h1>MASTER<br>YOUR <em>SHOT</em></h1>
+    <p class="hero-sub">Everything you need to know about camera settings, light, focus, and composition — built for your Z6 III in Belize</p>
+    <div class="hero-rig">
+      <span class="rig-chip">Nikon Z6 III</span>
+      <span class="rig-chip">Sigma 15mm Fisheye</span>
+      <span class="rig-chip">Sigma 35mm</span>
+      <span class="rig-chip">Gdome XL</span>
+      <span class="rig-chip">0–20ft Snorkel</span>
+    </div>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav class="nav">
+  <div class="nav-tab active" onclick="switchTab('exposure', this)">Exposure</div>
+  <div class="nav-tab" onclick="switchTab('scenarios', this)">Shot Finder</div>
+  <div class="nav-tab" onclick="switchTab('light', this)">Light & Depth</div>
+  <div class="nav-tab" onclick="switchTab('focus', this)">Focus & AF</div>
+  <div class="nav-tab" onclick="switchTab('composition', this)">Composition</div>
+  <div class="nav-tab" onclick="switchTab('post', this)">Post Processing</div>
+  <div class="nav-tab" onclick="switchTab('predive', this)">Pre-Dive Check</div>
+</nav>
+
+<!-- ============ PANEL: EXPOSURE ============ -->
+<div class="panel active" id="panel-exposure">
+<div class="container">
+
+  <div class="section">
+    <div class="section-label">// The Foundation</div>
+    <h2>The Exposure Triangle</h2>
+    <p>Every photograph is controlled by three variables working against each other. Change one, and the others must compensate. Understanding this relationship is the single most important thing you can learn.</p>
+
+    <div class="triangle-wrap">
+      <div class="triangle-grid">
+        <div class="tri-card">
+          <div class="tri-name">Aperture</div>
+          <div class="tri-val">f/stop</div>
+          <div class="tri-desc">Controls depth of field & how much light enters. Lower f = more light, shallower focus. Higher f = less light, everything sharp.</div>
+        </div>
+        <div class="tri-card">
+          <div class="tri-name">Shutter Speed</div>
+          <div class="tri-val">1/sec</div>
+          <div class="tri-desc">Controls motion blur. Fast freezes action. Slow creates blur. Min 1/100 underwater to freeze fish movement.</div>
+        </div>
+        <div class="tri-card">
+          <div class="tri-name">ISO</div>
+          <div class="tri-val">Sensitivity</div>
+          <div class="tri-desc">Amplifies the sensor's light sensitivity. Higher ISO = more light but more noise. Z6 III is clean to ISO 3200.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout good">
+      <div class="callout-lbl">Your underwater priority order</div>
+      First set your <em>shutter speed</em> to freeze motion (1/125–1/250). Then set <em>aperture</em> for depth of field. Finally, adjust <em>ISO</em> to get the right exposure. In that order, every time.
+    </div>
+
+    <h3>Aperture Deep Dive</h3>
+    <p>The f/number is counterintuitive — <em>smaller number = bigger opening = more light.</em> f/2.8 lets in 4× more light than f/5.6.</p>
+
+    <div class="settings-block">
+      <div class="sb-header">// Aperture Guide for Your Lenses</div>
+      <div class="sb-row">
+        <span class="sb-label">Reef Wide Scene</span>
+        <span class="sb-val good">f/8 – f/11</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Subject + Background</span>
+        <span class="sb-val good">f/5.6 – f/8</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Subject Isolation / Macro</span>
+        <span class="sb-val good">f/4 – f/5.6</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Sunburst Effect</span>
+        <span class="sb-val good">f/16 – f/22</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Low Light / Deep</span>
+        <span class="sb-val warn">f/2.8 – f/4 + raise ISO</span>
+      </div>
+    </div>
+
+    <h3>Shutter Speed Deep Dive</h3>
+    <p>Water movement and fish movement are your enemies. You need enough speed to freeze both your subjects and your own movement as a freediver.</p>
+
+    <div class="settings-block">
+      <div class="sb-header">// Shutter Speed by Subject</div>
+      <div class="sb-row">
+        <span class="sb-label">Stationary Coral</span>
+        <span class="sb-val good">1/60 minimum</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Slow Fish / Rays</span>
+        <span class="sb-val good">1/125 – 1/160</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Active Fish / Sharks</span>
+        <span class="sb-val good">1/200 – 1/250</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Whale Shark (moving fast)</span>
+        <span class="sb-val good">1/250 – 1/320</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Sunburst / Surface</span>
+        <span class="sb-val good">1/500 – 1/1000</span>
+      </div>
+    </div>
+
+    <h3>ISO on the Z6 III</h3>
+    <p>The Z6 III's partially stacked sensor is exceptional for high ISO. Don't be afraid of it — <em>a sharp, slightly noisy photo beats a blurry clean one every time.</em></p>
+
+    <div class="settings-block">
+      <div class="sb-header">// ISO Performance Guide · Z6 III</div>
+      <div class="sb-row">
+        <span class="sb-label">ISO 100–400</span>
+        <span class="sb-val good">Pristine · Use in bright shallows</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">ISO 800–1600</span>
+        <span class="sb-val good">Excellent · Your everyday range</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">ISO 3200</span>
+        <span class="sb-val good">Very good · Deeper / cloudy days</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">ISO 6400</span>
+        <span class="sb-val warn">Usable · Recoverable in post</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">ISO 12800+</span>
+        <span class="sb-val warn">Last resort only</span>
+      </div>
+    </div>
+
+    <h3>Shooting Mode: Always Manual</h3>
+    <p>Shoot in <em>Manual (M) mode exclusively</em> underwater. Auto modes get fooled by blue water constantly. You need control. Set your exposure before you enter the water, then fine-tune on your first test shots.</p>
+
+    <div class="callout">
+      <div class="callout-lbl">The Histogram Rule</div>
+      Check your histogram after every 5–10 shots. You want the curve to sit in the middle-right zone without clipping the right edge (blown highlights). Blue water scenes often fool the meter into underexposing — push exposure right until just before clipping.
+    </div>
+
+    <h3>Z6 III Specific Settings to Enable</h3>
+    <ul class="tip-list">
+      <li>Set <em>RAW + JPEG</em> — RAW for editing, JPEG for quick review on the boat screen</li>
+      <li>Enable <em>Zebra stripes</em> at 95% — shows you exactly what's clipping in real time</li>
+      <li>Use <em>highlight-weighted metering</em> for surface shots with bright sky above</li>
+      <li>Set <em>Auto ISO minimum shutter</em> to 1/125 as a safety net</li>
+      <li>Enable <em>focus peaking</em> — helps confirm focus at a glance</li>
+      <li>Set <em>Silent shutter mode</em> — no noise to spook marine life</li>
+    </ul>
+  </div>
+
+</div>
+</div>
+
+<!-- ============ PANEL: SCENARIOS ============ -->
+<div class="panel" id="panel-scenarios">
+<div class="container">
+  <div class="section">
+    <div class="section-label">// Interactive Tool</div>
+    <h2>Shot Finder</h2>
+    <p>Select your subject and get instant recommended settings for your Z6 III + Gdome XL setup in Belize conditions.</p>
+
+    <div class="scenario-section">
+      <div class="scenario-title">What are you shooting?</div>
+      <div class="scenario-grid">
+        <button class="scenario-btn active" onclick="setScenario('reef', this)">
+          <span class="scenario-icon">🪸</span>Reef Wide
+        </button>
+        <button class="scenario-btn" onclick="setScenario('shark', this)">
+          <span class="scenario-icon">🦈</span>Shark / Ray
+        </button>
+        <button class="scenario-btn" onclick="setScenario('whaleshark', this)">
+          <span class="scenario-icon">🐋</span>Whale Shark
+        </button>
+        <button class="scenario-btn" onclick="setScenario('turtle', this)">
+          <span class="scenario-icon">🐢</span>Turtle
+        </button>
+        <button class="scenario-btn" onclick="setScenario('fish', this)">
+          <span class="scenario-icon">🐠</span>Fish School
+        </button>
+        <button class="scenario-btn" onclick="setScenario('macro', this)">
+          <span class="scenario-icon">🦞</span>Macro / Critters
+        </button>
+        <button class="scenario-btn" onclick="setScenario('sunburst', this)">
+          <span class="scenario-icon">☀️</span>Sun Burst
+        </button>
+        <button class="scenario-btn" onclick="setScenario('silhouette', this)">
+          <span class="scenario-icon">🌊</span>Silhouette
+        </button>
+      </div>
+
+      <div class="settings-output" id="scenario-output">
+        <!-- filled by JS -->
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ PANEL: LIGHT & DEPTH ============ -->
+<div class="panel" id="panel-light">
+<div class="container">
+  <div class="section">
+    <div class="section-label">// Physics of Underwater Light</div>
+    <h2>How Water Steals Your Light</h2>
+
+    <p>Water is not air. It absorbs and scatters light in ways that completely change how photography works. Understanding this is what separates underwater photographers from people who just point cameras underwater.</p>
+
+    <div class="depth-diagram">
+      <div class="depth-sun">☀️</div>
+      <div class="depth-layer" style="top:30px">
+        <span class="depth-m">0–2m</span>
+        <span class="depth-info">Full spectrum color. Shoot here for natural reds and yellows.</span>
+      </div>
+      <div class="depth-layer" style="top:90px">
+        <span class="depth-m">2–5m</span>
+        <span class="depth-info">Reds fading. Oranges still present. Your best Belize snorkel zone.</span>
+      </div>
+      <div class="depth-layer" style="top:150px">
+        <span class="depth-m">5–10m</span>
+        <span class="depth-info">Reds gone. Warm tones disappearing fast.</span>
+      </div>
+      <div class="depth-layer" style="top:210px">
+        <span class="depth-m">10–20m</span>
+        <span class="depth-info">Blue-green world. Strobes essential for any color.</span>
+      </div>
+      <div class="depth-layer" style="top:270px">
+        <span class="depth-m">20m+</span>
+        <span class="depth-info">Deep blue. Color is gone without artificial light.</span>
+      </div>
+    </div>
+
+    <h3>The Color Absorption Order</h3>
+    <p>Water absorbs colors in order of wavelength — red goes first, then orange, yellow, green. Blue travels furthest. This is why everything looks blue underwater.</p>
+
+    <div class="color-bands">
+      <div class="color-band" style="background:#e84040;color:#fff;font-size:8px">RED<br>Gone at 3m</div>
+      <div class="color-band" style="background:#e87840;color:#fff;font-size:8px">ORANGE<br>Gone at 5m</div>
+      <div class="color-band" style="background:#e8c840;color:#000;font-size:8px">YELLOW<br>Gone at 10m</div>
+      <div class="color-band" style="background:#78c840;color:#000;font-size:8px">GREEN<br>Gone at 20m</div>
+      <div class="color-band" style="background:#1a6fa8;color:#fff;font-size:8px">BLUE<br>Travels far</div>
+    </div>
+
+    <div class="callout good">
+      <div class="callout-lbl">Your snorkeling advantage</div>
+      At 0–6m in Belize's clear water, you still have reds and oranges naturally present. This means your photos can look genuinely colorful without strobes — something scuba photographers at 15m+ can't say. Use your shallow depth as a creative advantage.
+    </div>
+
+    <h3>Time of Day</h3>
+    <p>Sun angle dramatically affects underwater photography. The lower the sun, the more light bounces off the surface instead of penetrating it.</p>
+
+    <div class="settings-block">
+      <div class="sb-header">// Optimal Shooting Windows · Belize</div>
+      <div class="sb-row">
+        <span class="sb-label">7–9am</span>
+        <span class="sb-val warn">Low angle · Beautiful but less penetration</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">9–11am</span>
+        <span class="sb-val good">Rising sun · Great light, warming up</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">10am–2pm</span>
+        <span class="sb-val good">★ Peak window · Maximum penetration</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">2–4pm</span>
+        <span class="sb-val good">Still good · Angle getting warmer</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">After 4pm</span>
+        <span class="sb-val warn">Low light · Raise ISO, beautiful golden tones</span>
+      </div>
+    </div>
+
+    <h3>White Balance Strategy</h3>
+    <p>Forget trying to nail white balance underwater. Set your Z6 III to <em>shoot RAW</em> and fix it in Lightroom. If you want a rough visual reference on the screen, set Kelvin manually to around 8000–10000K depending on depth. But the real correction happens in post.</p>
+
+    <div class="callout warn">
+      <div class="callout-lbl">Common Mistake</div>
+      Don't waste dive time fiddling with white balance settings on the camera. You cannot perfect it underwater. Set it roughly, shoot RAW, fix it in 10 seconds in Lightroom. Every minute you spend adjusting menus is a minute you're not shooting.
+    </div>
+
+    <h3>Making the Most of Available Light</h3>
+    <ul class="tip-list">
+      <li><em>Shoot upward</em> toward the surface — the brightest light source is above you always</li>
+      <li>Position the sun <em>behind and above</em> you when approaching a subject</li>
+      <li>Look for <em>sun shafts</em> cutting through the water — dramatic and beautiful</li>
+      <li>Overcast days create <em>diffused, even light</em> — surprisingly good for reef detail shots</li>
+      <li>Avoid shooting <em>into dark areas</em> like reef crevices without a light source</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<!-- ============ PANEL: FOCUS ============ -->
+<div class="panel" id="panel-focus">
+<div class="container">
+  <div class="section">
+    <div class="section-label">// Autofocus Mastery</div>
+    <h2>Focus: Your Z6 III Superpower</h2>
+
+    <p>The Z6 III has one of the most advanced autofocus systems ever put in a camera. Its <em>Animal Subject Detection AF</em> will literally find and track fish, sharks, rays and turtles automatically. This is your single biggest advantage over older camera systems underwater.</p>
+
+    <div class="callout good">
+      <div class="callout-lbl">The Z6 III Difference</div>
+      Enable <em>Animal AF with Auto Subject Detection</em> in your menu. Point at a fish and the camera finds the eye and locks on. For moving marine life in Belize this is transformative — it does in milliseconds what takes years to learn manually.
+    </div>
+
+    <h3>AF Mode Selection</h3>
+    <div class="af-grid">
+      <div class="af-card">
+        <div class="af-name">AF-C</div>
+        <div class="af-use">★ Use for 90% of dives</div>
+        <div class="af-desc">Continuous autofocus. Tracks moving subjects continuously. Essential for fish, rays, sharks, turtles — anything that moves.</div>
+      </div>
+      <div class="af-card">
+        <div class="af-name">AF-S</div>
+        <div class="af-use">Static subjects only</div>
+        <div class="af-desc">Single shot focus. Locks and holds. Good for coral macro, stationary subjects. If the subject moves, it won't track.</div>
+      </div>
+      <div class="af-card">
+        <div class="af-name">Wide Area AF</div>
+        <div class="af-use">Open water, schools</div>
+        <div class="af-desc">Uses the full frame to find subjects. Good for whale sharks and large schools where you're not sure where the action will be.</div>
+      </div>
+      <div class="af-card">
+        <div class="af-name">Pinpoint AF</div>
+        <div class="af-use">Macro precision</div>
+        <div class="af-desc">Smallest focus area. For precise macro work — eye of a blenny, antenna of a shrimp. Requires a still subject and stable position.</div>
+      </div>
+    </div>
+
+    <h3>Focus Priority: The Eye Rule</h3>
+    <p>This applies universally, above and below water. <em>The subject's eye must be in focus.</em> Everything else can be slightly soft and the image still works. If the eye is soft, the image fails no matter how sharp the rest is.</p>
+    <p>With Animal AF on the Z6 III, the camera hunts for the eye automatically. Trust it. Watch the focus box — when it locks on the eye you'll see the small square sit right on it.</p>
+
+    <h3>Pre-Focusing Technique</h3>
+    <p>One of the most effective tricks for underwater photography with wide lenses:</p>
+    <ul class="tip-list">
+      <li>With the 15mm fisheye, everything beyond <em>12 inches (30cm)</em> is essentially in focus at f/8 — use this</li>
+      <li>Pre-focus on a point in the water at the distance you expect your subject, then wait for the subject to enter that zone</li>
+      <li>For slow-moving subjects like turtles, <em>hold the shutter half-pressed</em> while you approach to maintain continuous AF lock</li>
+      <li>If AF is hunting (searching back and forth), switch to a smaller focus area and point it at the subject's body first, then let it find the eye</li>
+    </ul>
+
+    <h3>Burst Shooting Strategy</h3>
+    <p>The Z6 III can shoot up to <em>20 frames per second</em> with the electronic shutter. Use this intelligently:</p>
+
+    <div class="settings-block">
+      <div class="sb-header">// When to Burst</div>
+      <div class="sb-row">
+        <span class="sb-label">Fast moving fish</span>
+        <span class="sb-val good">High burst · 10–20fps</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Shark / Ray passing</span>
+        <span class="sb-val good">Medium burst · 5–10fps</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Turtle approaching</span>
+        <span class="sb-val good">Short bursts · 3–5fps</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Whale shark</span>
+        <span class="sb-val good">Sustained burst while in frame</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Still reef / coral</span>
+        <span class="sb-val warn">Single shots · Burst wastes cards</span>
+      </div>
+    </div>
+
+    <div class="pull-quote">
+      The best underwater photographers don't have faster reflexes — they have better anticipation. Know where the subject is going before it gets there, and pre-position your frame.
+    </div>
+
+    <h3>Dealing with Poor Visibility</h3>
+    <ul class="tip-list">
+      <li>In murky water, AF can hunt — switch to <em>manual focus</em> pre-set to expected subject distance</li>
+      <li>Belize has exceptional visibility (often 30m+), so this rarely applies but know it as a backup</li>
+      <li>Backscatter (white dots from particles) is not a focus problem — it's a lighting problem</li>
+      <li>If AF fails completely, use the <em>hyperfocal distance</em> of the 15mm fisheye — everything from 12" to infinity is sharp at f/11</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<!-- ============ PANEL: COMPOSITION ============ -->
+<div class="panel" id="panel-composition">
+<div class="container">
+  <div class="section">
+    <div class="section-label">// Visual Language</div>
+    <h2>Composition That Makes Photographs</h2>
+
+    <p>Settings get your image technically correct. Composition makes it emotionally powerful. These principles work specifically for underwater photography.</p>
+
+    <div class="comp-cards">
+      <div class="comp-card">
+        <div class="comp-visual">
+          <!-- Rule of thirds visual -->
+          <svg viewBox="0 0 160 80" style="width:100%;height:100%">
+            <rect width="160" height="80" fill="#1a4a6a"/>
+            <line x1="53" y1="0" x2="53" y2="80" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+            <line x1="107" y1="0" x2="107" y2="80" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+            <line x1="0" y1="27" x2="160" y2="27" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+            <line x1="0" y1="53" x2="160" y2="53" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+            <circle cx="53" cy="27" r="4" fill="#ffd166"/>
+            <circle cx="107" cy="27" r="4" fill="#ffd166"/>
+            <ellipse cx="107" cy="27" rx="10" ry="8" fill="none" stroke="#ffd166" stroke-width="1.5" stroke-dasharray="3,2"/>
+            <text x="112" y="22" fill="rgba(255,255,255,0.5)" font-size="8">eye here</text>
+          </svg>
+        </div>
+        <div class="comp-name">Rule of Thirds</div>
+        <div class="comp-desc">Place your subject's eye at one of the four intersection points. Never dead center — leave space for the subject to "look into."</div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-visual">
+          <svg viewBox="0 0 160 80" style="width:100%;height:100%">
+            <rect width="160" height="80" fill="#0a3a5a"/>
+            <!-- Water surface at top -->
+            <path d="M0,15 Q40,10 80,15 Q120,20 160,15 L160,0 L0,0 Z" fill="#87CEEB" opacity="0.4"/>
+            <!-- Camera point of view from below -->
+            <circle cx="80" cy="60" r="6" fill="rgba(255,255,255,0.3)" stroke="#ffd166" stroke-width="1.5"/>
+            <line x1="80" y1="54" x2="80" y2="25" stroke="#ffd166" stroke-width="1" stroke-dasharray="3,2"/>
+            <!-- Turtle silhouette -->
+            <ellipse cx="80" cy="22" rx="14" ry="6" fill="rgba(255,255,255,0.6)"/>
+            <text x="50" y="75" fill="rgba(255,255,255,0.4)" font-size="8">camera below · shoot up</text>
+          </svg>
+        </div>
+        <div class="comp-name">Shoot Upward</div>
+        <div class="comp-desc">Position below your subject and shoot toward the surface. Blue water background, natural rim lighting, dramatic sunbursts. The classic underwater shot.</div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-visual">
+          <svg viewBox="0 0 160 80" style="width:100%;height:100%">
+            <rect width="160" height="80" fill="#0d3a4a"/>
+            <!-- Close foreground subject -->
+            <ellipse cx="35" cy="45" rx="22" ry="16" fill="rgba(255,150,80,0.7)"/>
+            <!-- Distant reef background -->
+            <path d="M60,55 Q90,35 130,45 Q150,50 160,48 L160,80 L60,80 Z" fill="rgba(26,100,130,0.5)"/>
+            <!-- Distance arrow -->
+            <line x1="58" y1="45" x2="115" y2="45" stroke="#ffd166" stroke-width="1" marker-end="url(#arr)"/>
+            <text x="62" y="40" fill="rgba(255,255,255,0.5)" font-size="7">near–far depth</text>
+          </svg>
+        </div>
+        <div class="comp-name">Near–Far CFWA</div>
+        <div class="comp-desc">Close Focus Wide Angle — 6" from subject with the 15mm fisheye. Massive foreground subject, full reef in background. The signature underwater look.</div>
+      </div>
+
+      <div class="comp-card">
+        <div class="comp-visual">
+          <svg viewBox="0 0 160 80" style="width:100%;height:100%">
+            <rect width="160" height="80" fill="#0a2a3a"/>
+            <!-- Diagonal lines suggesting movement -->
+            <line x1="0" y1="70" x2="160" y2="10" stroke="rgba(255,255,255,0.15)" stroke-width="8"/>
+            <line x1="0" y1="50" x2="100" y2="0" stroke="rgba(255,255,255,0.08)" stroke-width="5"/>
+            <!-- Subject on diagonal -->
+            <ellipse cx="100" cy="28" rx="18" ry="8" fill="rgba(100,180,220,0.6)" transform="rotate(-20,100,28)"/>
+            <text x="8" y="78" fill="rgba(255,255,255,0.4)" font-size="8">diagonals feel dynamic</text>
+          </svg>
+        </div>
+        <div class="comp-name">Diagonal Energy</div>
+        <div class="comp-desc">Tilt the camera slightly for diagonal lines. Rays and sharks gliding diagonally through frame feel dynamic. Horizontal feels static. Vertical feels powerful.</div>
+      </div>
+    </div>
+
+    <h3>The Approach Strategy</h3>
+    <p>How you position yourself relative to a subject changes everything about the shot. Plan this before you descend.</p>
+
+    <div class="settings-block">
+      <div class="sb-header">// Positioning by Subject</div>
+      <div class="sb-row">
+        <span class="sb-label">Nurse Shark</span>
+        <span class="sb-val">Low and front · Shoot upward into face</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Stingray</span>
+        <span class="sb-val">Slightly elevated · Capture full wingspan</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Sea Turtle</span>
+        <span class="sb-val">Below and slightly front · Surface light frames it</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Eagle Ray</span>
+        <span class="sb-val">Below · Shooting up captures wing span against blue</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Whale Shark</span>
+        <span class="sb-val">Below mid-body · Shoot up and forward · Include the eye</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Reef Fish</span>
+        <span class="sb-val">Eye level · Get parallel to the fish</span>
+      </div>
+    </div>
+
+    <h3>Fill The Frame</h3>
+    <p>The most common mistake from new underwater photographers — being too far away. <em>If you think you're close enough, get closer.</em> Water particles between you and the subject degrade color, contrast and sharpness with every centimeter. The 15mm fisheye at 6 inches from a subject looks spectacular. At 3 feet it looks mediocre.</p>
+
+    <h3>Background Awareness</h3>
+    <ul class="tip-list">
+      <li><em>Open blue water</em> is your best background — clean, rich, no distractions</li>
+      <li><em>Avoid busy reef backgrounds</em> for portraits — they compete with the subject</li>
+      <li>A single coral head as background is better than a wall of reef</li>
+      <li>Dark backgrounds (shooting down) can work for <em>dramatic macro</em> shots</li>
+      <li>The surface with sunburst is a magical background for silhouettes</li>
+    </ul>
+  </div>
+</div>
+</div>
+
+<!-- ============ PANEL: POST PROCESSING ============ -->
+<div class="panel" id="panel-post">
+<div class="container">
+  <div class="section">
+    <div class="section-label">// Lightroom Workflow</div>
+    <h2>Post Processing</h2>
+
+    <p>Shooting RAW means your image isn't finished in-camera — it's a data file waiting to be developed. Here's the specific workflow for Belize underwater shots with no strobe.</p>
+
+    <div class="callout good">
+      <div class="callout-lbl">The Big Picture</div>
+      Post processing for underwater photography is about one thing: <em>restoring what water took from you</em>. White balance, color, and contrast recovery. The Z6 III's RAW files have exceptional dynamic range — there's a lot to recover if you know where to look.
+    </div>
+
+    <h3>Step-by-Step Lightroom Order</h3>
+
+    <p><strong>Step 1 — White Balance first, always.</strong> Use the eyedropper on anything that should be neutral gray — sand, a white rock, a gray reef. This single click transforms a blue cast image into something that looks natural. If there's nothing neutral, drag the Temperature slider right (warmer) until reds and oranges look believable.</p>
+
+    <p><strong>Step 2 — Exposure and Contrast.</strong> After white balance, reassess exposure. Underwater shots usually need the shadows lifted significantly and the overall image brightened.</p>
+
+    <p><strong>Step 3 — HSL Color Panel.</strong> This is where the magic happens for underwater photos. You're manually restoring the colors water absorbed.</p>
+
+    <div class="section-label" style="margin-top:24px">// Starting Point Adjustments · No Strobe · Belize Snorkel Depth</div>
+
+    <div class="slider-row">
+      <div class="slider-label-row"><span class="slider-label">Temperature</span><span class="slider-amount">+2000–4000K warmer</span></div>
+      <div class="slider-track"><div class="slider-fill pos" style="width:60%"></div></div>
+    </div>
+    <div class="slider-row">
+      <div class="slider-label-row"><span class="slider-label">Exposure</span><span class="slider-amount">+0.3 to +0.8</span></div>
+      <div class="slider-track"><div class="slider-fill pos" style="width:30%"></div></div>
+    </div>
+    <div class="slider-row">
+      <div class="slider-label-row"><span class="slider-label">Shadows</span><span class="slider-amount">+60 to +90</span></div>
+      <div class="slider-track"><div class="slider-fill pos" style="width:75%"></div></div>
+    </div>
+    <div class="slider-row">
+      <div class="slider-label-row"><span class="slider-label">Whites</span><span class="slider-amount">+20 to +40</span></div>
+      <div class="slider-track"><div class="slider-fill pos" style="width:30%"></div></div>
+    </div>
+    <div class="slider-row">
+      <div class="slider-label-row"><span class="slider-label">Highlights</span><span class="slider-amount">-10 to -30</span></div>
+      <div class="slider-track"><div class="slider-fill neg" style="width:20%"></div></div>
+    </div>
+    <div class="slider-row">
+      <div class="slider-label-row"><span class="slider-label">Clarity</span><span class="slider-amount">+20 to +35</span></div>
+      <div class="slider-track"><div class="slider-fill pos" style="width:28%"></div></div>
+    </div>
+    <div class="slider-row">
+      <div class="slider-label-row"><span class="slider-label">Dehaze</span><span class="slider-amount">+10 to +25</span></div>
+      <div class="slider-track"><div class="slider-fill pos" style="width:18%"></div></div>
+    </div>
+
+    <h3>HSL Panel — Color Restoration</h3>
+    <p>Go to the HSL/Color panel. These adjustments restore the colors that water absorbed from your shot.</p>
+
+    <div class="settings-block">
+      <div class="sb-header">// HSL Adjustments for Underwater Shots</div>
+      <div class="sb-row">
+        <span class="sb-label">Red Saturation</span>
+        <span class="sb-val good">+30 to +50 · Restores coral color</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Red Luminance</span>
+        <span class="sb-val good">+20 to +35 · Brightens recovered reds</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Orange Saturation</span>
+        <span class="sb-val good">+20 to +40 · Fish colors, sponges</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Blue Saturation</span>
+        <span class="sb-val warn">-10 to -20 · Reduces overbearing blue cast</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Blue Luminance</span>
+        <span class="sb-val warn">-5 to -15 · Adds depth to water color</span>
+      </div>
+      <div class="sb-row">
+        <span class="sb-label">Aqua Saturation</span>
+        <span class="sb-val good">+10 to +20 · Enriches water tones</span>
+      </div>
+    </div>
+
+    <h3>Sharpening for Underwater</h3>
+    <p>Water softens images. You'll need to sharpen more aggressively than land photography. In the Detail panel:</p>
+
+    <div class="settings-block">
+      <div class="sb-header">// Sharpening Settings</div>
+      <div class="sb-row"><span class="sb-label">Amount</span><span class="sb-val">60–80</span></div>
+      <div class="sb-row"><span class="sb-label">Radius</span><span class="sb-val">1.0 – 1.3</span></div>
+      <div class="sb-row"><span class="sb-label">Detail</span><span class="sb-val">25–40</span></div>
+      <div class="sb-row"><span class="sb-label">Masking</span><span class="sb-val">Hold Alt · Drag until only subject is white</span></div>
+      <div class="sb-row"><span class="sb-label">Noise Reduction</span><span class="sb-val">Luminance 20–35 for ISO 1600+</span></div>
+    </div>
+
+    <h3>Local Adjustments — The Pro Touch</h3>
+    <ul class="tip-list">
+      <li>Use a <em>Radial Filter</em> over the subject's eye — add +0.3 exposure and +10 clarity for eye pop</li>
+      <li>Use a <em>Graduated Filter</em> from the surface down to reduce the bright surface area</li>
+      <li>Use <em>Masking → Subject</em> to selectively sharpen just the animal, not the water</li>
+      <li>The <em>Spot Removal tool</em> removes backscatter dots if you have a few distracting ones</li>
+    </ul>
+
+    <div class="callout">
+      <div class="callout-lbl">Lightroom AI Tools</div>
+      Lightroom's <em>AI Denoise</em> (under Detail panel) is remarkable for high-ISO underwater shots. Run it before any other adjustments. The Z6 III's RAW files respond extremely well to it — you can often rescue ISO 6400 shots to look like ISO 800.
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- ============ PANEL: PRE-DIVE ============ -->
+<div class="panel" id="panel-predive">
+<div class="container">
+  <div class="section">
+    <div class="section-label">// Before Every Dive</div>
+    <h2>Pre-Dive Checklist</h2>
+    <p>Run through every item. Check the box when done. A methodical approach is what separates consistent photographers from lucky ones.</p>
+
+    <h3>Housing & Seals</h3>
+    <ul class="checklist" id="checklist">
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">O-rings inspected — no cracks, hairs, sand, or deformation<span class="check-sub">Visual inspection under good light</span></div></li>
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">O-ring grooves cleaned with dry cloth<span class="check-sub">Any debris here will cause a leak</span></div></li>
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Thin film of silicone grease applied to O-rings<span class="check-sub">Thin is the word — too much attracts sand</span></div></li>
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">All 10 thumbscrews tightened and confirmed<span class="check-sub">Gdome XL requires all 10 — count them</span></div></li>
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Silica gel sachet placed inside housing<span class="check-sub">Critical in humid Belize — prevents lens condensation</span></div></li>
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Dome port glass clean and dry<span class="check-sub">Any smears will show in shots</span></div></li>
+
+      <li style="border-bottom:none;padding-bottom:0"></li>
+    </ul>
+
+    <h3>Camera Settings</h3>
+    <ul class="checklist">
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Battery fully charged (80%+ minimum)<span class="check-sub">Bring spare battery charged in bag</span></div></li>
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Memory cards formatted and have sufficient space<span class="check-sub">RAW files are large — check available space</span></div></li>
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Shooting mode set to Manual (M)<span class="check-sub">Never use Auto underwater</span></div></li>
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">File format set to RAW (or RAW+JPEG)<span class="check-sub">Never JPEG only — you need the RAW data</span></div></li>
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Shutter speed set (1/125 minimum)<span class="check-sub">Set this first before aperture or ISO</span></div></li>
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Aperture set for planned subject (f/8 for reef wide)<span class="check-sub">Adjust when you get in and see conditions</span></div></li>
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">ISO set (start at 400, adjust when in water)<span class="check-sub">Take test shot, check histogram, adjust</span></div></li>
+    </ul>
+
+    <h3>Autofocus</h3>
+    <ul class="checklist">
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">AF mode set to AF-C (continuous)<span class="check-sub">For any moving subjects</span></div></li>
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Animal AF / Subject Detection enabled<span class="check-sub">Z6 III menu → AF → Subject Detection → Animal</span></div></li>
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Drive mode set to Burst (High)<span class="check-sub">You can always shoot single shots in burst mode</span></div></li>
+    </ul>
+
+    <h3>Before You Enter the Water</h3>
+    <ul class="checklist">
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Test shutter fires while housing closed on land<span class="check-sub">Confirm controls are accessible and responsive</span></div></li>
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Know your dive plan — where are you going, what's the target?<span class="check-sub">Decide lens based on expected subjects</span></div></li>
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Brief the crew — let them know you need time to shoot<span class="check-sub">Good photographs require patience. Communicate this.</span></div></li>
+      <li><div class="check-box" onclick="toggleCheck(this)"></div><div class="check-text">Sun position noted — where is it relative to planned shot direction?<span class="check-sub">You want sun behind and above you ideally</span></div></li>
+    </ul>
+
+    <div class="callout warn">
+      <div class="callout-lbl">If Something Feels Off</div>
+      If anything about the seal, O-ring, or housing feels even slightly wrong — don't get in. Your camera can be replaced. Trust your instincts. The best photograph is never worth a flooded housing.
+    </div>
+
+    <div style="margin-top:20px;padding:20px;background:var(--ink);color:var(--paper);text-align:center">
+      <div style="font-family:'DM Mono',monospace;font-size:10px;letter-spacing:0.2em;color:var(--highlight);margin-bottom:8px">THE UNDERWATER PHOTOGRAPHER'S MANTRA</div>
+      <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:700">Get close. Shoot RAW.<br>Respect the reef.</div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+// Tab switching
+function switchTab(id, el) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + id).classList.add('active');
+  if (el) el.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// Checklist
+function toggleCheck(el) {
+  el.classList.toggle('checked');
+  el.textContent = el.classList.contains('checked') ? '✓' : '';
+}
+
+// Scenario data
+const scenarios = {
+  reef: {
+    name: '🪸 Wide Reef Scene',
+    lens: 'Sigma 15mm Fisheye',
+    mode: 'Manual (M)',
+    aperture: 'f/8 – f/11',
+    shutter: '1/125',
+    iso: '200 – 400',
+    wb: 'Auto · Fix in Lightroom',
+    af: 'AF-C · Wide Area',
+    drive: 'Single or Low Burst',
+    tip: 'Get as close as physically possible to your foreground subject — 6 to 12 inches from the dome port. Angle the camera slightly upward so open blue water fills the upper portion of the frame. At f/8 the fisheye renders everything from inches away to infinity in sharp focus. The drama comes from the near-far relationship. Shoot in a burst of 3–5 as you settle into position.'
+  },
+  shark: {
+    name: '🦈 Shark / Stingray',
+    lens: 'Sigma 15mm Fisheye',
+    mode: 'Manual (M)',
+    aperture: 'f/8',
+    shutter: '1/200 – 1/250',
+    iso: '400 – 800',
+    wb: 'Auto · Fix in Lightroom',
+    af: 'AF-C · Animal Detection ON',
+    drive: 'High Burst',
+    tip: 'Position yourself below and slightly ahead of the animal\'s travel direction — let it come toward you. Shoot upward so the animal is silhouetted against blue water or the lit surface. The Z6 III\'s Animal AF will lock onto the eye. Hold your position and hold the shutter — burst through the approach. The best frame is usually when the animal is 3–6 feet away and slightly above camera level.'
+  },
+  whaleshark: {
+    name: '🐋 Whale Shark',
+    lens: 'Sigma 15mm Fisheye',
+    mode: 'Manual (M)',
+    aperture: 'f/8 – f/10',
+    shutter: '1/250 – 1/320',
+    iso: '400 – 800',
+    wb: 'Auto · Fix in Lightroom',
+    af: 'AF-C · Wide Area + Animal AF',
+    drive: 'Sustained High Burst',
+    tip: 'This is your shot of the trip. Get below the shark and shoot upward — capture the full underside pattern against blue water, ideally with the mouth and eye in frame. Stay calm and move slowly alongside it rather than chasing from behind. The Z6 III\'s wide area AF handles the scale well. Shoot sustained bursts while you\'re in a good position — you may only get 30–60 seconds. The best single frame is usually the one where the eye is sharpest.'
+  },
+  turtle: {
+    name: '🐢 Sea Turtle',
+    lens: 'Sigma 15mm or 35mm',
+    mode: 'Manual (M)',
+    aperture: 'f/6.3 – f/8',
+    shutter: '1/160 – 1/200',
+    iso: '200 – 600',
+    wb: 'Auto · Fix in Lightroom',
+    af: 'AF-C · Animal Detection ON',
+    drive: 'Medium Burst',
+    tip: 'Turtles are patient subjects compared to fish. Approach slowly and from the side rather than head-on. Position yourself slightly below and let the turtle\'s trajectory bring it toward you. The 15mm captures the full shell and environment; the 35mm gives a more intimate portrait. Both work beautifully. The money shot is the turtle breaking the surface to breathe — position yourself shallow and wait for it.'
+  },
+  fish: {
+    name: '🐠 School of Fish',
+    lens: 'Sigma 15mm Fisheye',
+    mode: 'Manual (M)',
+    aperture: 'f/8',
+    shutter: '1/200 – 1/250',
+    iso: '400 – 800',
+    wb: 'Auto · Fix in Lightroom',
+    af: 'AF-C · Wide Area',
+    drive: 'High Burst',
+    tip: 'Find a position at the edge of the school and hold still. Fish will swirl around you if you\'re patient. The 15mm fisheye captures the full sense of being surrounded. Shoot slightly upward to silhouette individual fish against brighter water. Look for the moment when the school forms an interesting shape or when a shaft of sunlight cuts through — those are your frames. Burst through every interesting moment.'
+  },
+  macro: {
+    name: '🦞 Macro / Critters',
+    lens: 'Nikon 85mm or Sigma 35mm',
+    mode: 'Manual (M)',
+    aperture: 'f/8 – f/11',
+    shutter: '1/200',
+    iso: '400 – 800',
+    wb: 'Auto · Fix in Lightroom',
+    af: 'AF-C · Pinpoint or Small Area',
+    drive: 'Single Shots',
+    tip: 'Buoyancy is everything for macro. You need to hover absolutely still at close range. Breathe slowly and exhale before firing to reduce camera shake from bubbles. The 85mm gives you some working distance so you don\'t spook shy creatures. Focus must be on the eye — if the eye is soft, the image fails. Use pinpoint AF and position it directly over the subject\'s eye. Take your time, take multiple shots, and vary your angle slightly between shots.'
+  },
+  sunburst: {
+    name: '☀️ Sun Burst',
+    lens: 'Sigma 15mm Fisheye',
+    mode: 'Manual (M)',
+    aperture: 'f/16 – f/22',
+    shutter: '1/500 – 1/1000',
+    iso: '100 – 200',
+    wb: 'Auto or Daylight',
+    af: 'Manual Focus · Pre-set to infinity',
+    drive: 'Single or Low Burst',
+    tip: 'Shoot straight up toward the sun in shallow water (1–3m). The small aperture creates the starburst pattern from the sun. Expose for the bright surface — let the underwater scene go dark for a silhouette effect, or expose brighter to retain color. Move around to find the cleanest angle. Early morning and late afternoon give dramatic low-angle sun shafts through the water. This technique works best in flat calm conditions.'
+  },
+  silhouette: {
+    name: '🌊 Silhouette',
+    lens: 'Sigma 15mm Fisheye',
+    mode: 'Manual (M)',
+    aperture: 'f/8 – f/11',
+    shutter: '1/250 – 1/500',
+    iso: '100 – 200',
+    wb: 'Irrelevant · Black and white works great',
+    af: 'AF-C · Subject or Manual',
+    drive: 'Medium Burst',
+    tip: 'Expose for the bright water/sky behind the subject, letting the subject go completely dark. Rays, sharks, and turtles make iconic silhouettes. The key is a clean, recognizable outline — shoot from directly below for the most dramatic shape. The 15mm fisheye\'s distortion actually enhances silhouettes by making the subject look more dramatic and imposing against the bright background.'
+  }
+};
+
+function setScenario(key, clickedEl) {
+  document.querySelectorAll('.scenario-btn').forEach(b => b.classList.remove('active'));
+  if (clickedEl) clickedEl.classList.add('active');
+  const s = scenarios[key];
+  document.getElementById('scenario-output').innerHTML = `
+    <div class="out-scenario-name">${s.name}</div>
+    <div class="out-grid">
+      <div class="out-row"><span class="out-label">Lens</span><span class="out-val">${s.lens}</span></div>
+      <div class="out-row"><span class="out-label">Mode</span><span class="out-val">${s.mode}</span></div>
+      <div class="out-row"><span class="out-label">Aperture</span><span class="out-val">${s.aperture}</span></div>
+      <div class="out-row"><span class="out-label">Shutter</span><span class="out-val">${s.shutter}</span></div>
+      <div class="out-row"><span class="out-label">ISO</span><span class="out-val">${s.iso}</span></div>
+      <div class="out-row"><span class="out-label">White Bal</span><span class="out-val">${s.wb}</span></div>
+      <div class="out-row"><span class="out-label">AF Mode</span><span class="out-val">${s.af}</span></div>
+      <div class="out-row"><span class="out-label">Drive</span><span class="out-val">${s.drive}</span></div>
+    </div>
+    <div class="out-tip">${s.tip}</div>
+  `;
+}
+
+// Init — render default scenario on page load without needing a click event
+document.addEventListener('DOMContentLoaded', function() {
+  const defaultBtn = document.querySelector('.scenario-btn');
+  setScenario('reef', defaultBtn);
+});
+</script>
+</body>
+</html>
